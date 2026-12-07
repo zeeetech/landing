@@ -8,10 +8,19 @@ Uma página só, escura, sem build e sem dependência: HTML, CSS e JavaScript no
 
 | Arquivo      | Papel                                              |
 | ------------ | -------------------------------------------------- |
-| `index.html` | estrutura e conteúdo                               |
-| `styles.css` | visual e tokens da marca                           |
-| `main.js`    | navegação, formulário de briefing e o terminal `/` |
-| `og.png`     | imagem de preview pra redes sociais                |
+| `index.html` | estrutura, SEO e conteúdo (blocos comentados)             |
+| `styles.css` | visual, tokens da marca (`DESIGN_DIRECTIVE.md`) e motion  |
+| `main.js`    | scroll-spy, animações de scroll, formulário e menu `/`    |
+| `og.png`     | imagem de preview pra redes sociais                       |
+
+## Como atualizar conteúdo
+
+Todo o conteúdo fica direto em `index.html` (100% HTML estático para SEO nativo), com comentários marcando cada seção e bloco repetível:
+
+- **Trabalhos / clientes**: procure por `TRABALHOS` e duplique um `<article class="work-card">`.
+- **Open source**: na mesma seção, duplique um `<a class="repo-card">`.
+- **zee.tech**: procure por `ZEE.TECH`.
+- **Palestras**: procure por `PALESTRAS` e duplique um `<article class="talk-row">`.
 
 ## Rodar localmente
 

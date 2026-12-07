@@ -3,20 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>/zeetech - tech ed, dev & expertise</title>
+    <title>/zeetech — tech ed, dev &amp; expertise</title>
     <meta
       name="description"
-      content="Zeetech: educação em tecnologia, desenvolvimento de software e código aberto. Software que aguenta o tranco, feito por quem leva a sério abrir espaço pra quem o mercado tech costuma ignorar."
+      content="Zeetech: consultoria em engenharia de software, educação em tecnologia (zee.tech) e palestras técnicas. Sistemas em Elixir, Clojure e arquitetura para produção sem caixa-preta."
     />
+    <link rel="canonical" href="https://zeetech.io/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
     <!-- OpenGraph -->
-    <meta property="og:title" content="/zeetech - tech ed, dev & expertise" />
+    <meta property="og:title" content="/zeetech — tech ed, dev & expertise" />
     <meta
       property="og:description"
-      content="Educação em tecnologia, desenvolvimento de software e código aberto."
+      content="Consultoria em engenharia de software, educação tech e palestras. Elixir, Clojure e sistemas que aguentam produção."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://zeetech.io" />
+    <meta property="og:url" content="https://zeetech.io/" />
     <meta property="og:site_name" content="zeetech" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:image" content="https://zeetech.io/og.png" />
@@ -24,493 +27,977 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="/zeetech - tech ed, dev & expertise"
+      content="/zeetech — tech ed, dev & expertise"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="/zeetech - tech ed, dev & expertise" />
+    <meta name="twitter:title" content="/zeetech — tech ed, dev & expertise" />
     <meta
       name="twitter:description"
-      content="Educação em tecnologia, desenvolvimento de software e código aberto."
+      content="Consultoria em engenharia de software, educação tech e palestras."
     />
     <meta name="twitter:image" content="https://zeetech.io/og.png" />
 
-    <!-- no-flash: mark JS present before paint so card reveal doesn't hide no-JS content -->
+    <!-- Structured data (SEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Zeetech",
+        "legalName": "ZOEY DE SOUZA PESSANHA CONSULTORIA EM TECNOLOGIA DA INFORMAÇÃO LTDA",
+        "url": "https://zeetech.io/",
+        "logo": "https://zeetech.io/favicon.svg",
+        "email": "ola@zeetech.io",
+        "foundingDate": "2023",
+        "description": "Consultoria em engenharia de software, educação em tecnologia e palestras técnicas.",
+        "sameAs": [
+          "https://github.com/zeeetech",
+          "https://www.linkedin.com/in/zoedsoupe"
+        ]
+      }
+    </script>
+
+    <!-- no-flash: marca JS presente antes do paint para não esconder conteúdo sem JS -->
     <script>
       document.documentElement.classList.add("js");
     </script>
 
-    <!-- Brand fonts: Ubuntu Mono ~ MonoLisa (display), Ubuntu (corpo). Ubuntu Mono é o substituto livre que o kit da marca já distribui. -->
+    <!-- Fontes oficiais da marca (Ubuntu, Ubuntu Condensed, Ubuntu Mono) + Material Symbols Outlined -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&family=Ubuntu+Condensed&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip" href="#inicio">pular pro conteúdo</a>
+    <a class="skip" href="#conteudo">pular pro conteúdo</a>
 
-    <!-- shared symbol (robô/capuz com visor reflexivo, Z oculto) -->
+    <!-- Símbolo oficial da marca (escudo cabeça-de-robô com Z oculto) -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="zee" viewBox="0 0 83.15 78.82">
         <path
-          fill="#9655ff"
+          fill="var(--sym-primary, #9655ff)"
           d="M0,41.92V1.98h17.12v5.62c2.31-1.62,4.82-2.99,7.53-4.1.53-.23,1.07-.44,1.6-.63,2.62-.99,5.39-1.71,8.27-2.17,2.26-.41,4.61-.65,7.06-.7,2.42.05,4.77.29,7.04.7,2.88.45,5.65,1.18,8.27,2.17.54.19,1.07.41,1.6.63,2.7,1.1,5.21,2.47,7.53,4.1V1.98h17.11v39.94l-.03,2.22v1.85c-.1,6.41-1.21,12.21-3.27,17.45-.49,1.25-1.02,2.44-1.62,3.59-2.01,4.01-4.6,7.51-7.77,10.56-.43.41-.87.81-1.32,1.2,3.94-6.32,6.26-14.06,6.26-22.41,0-21.35-14.71-35.73-33.39-35.73S7.75,35.03,7.75,56.38c0,8.37,2.33,16.12,6.29,22.44-.46-.4-.91-.81-1.36-1.23-3.16-3.04-5.75-6.54-7.76-10.56-.6-1.15-1.13-2.35-1.62-3.59C1.23,58.2.13,52.4.03,45.99c-.02-.34-.02-.68-.02-1.04l-.02-3.03Z"
         />
         <path
-          fill="#fef5bc"
+          fill="var(--sym-accent, #fef5bc)"
           d="M48.6,39.24l-28.29,29.93c-2.01-3.74-3.15-8.06-3.15-12.65,0-2.1.24-4.13.69-6.08h10.09v-11.19h20.67Z"
         />
         <path
-          fill="#fef5bc"
+          fill="var(--sym-accent, #fef5bc)"
           d="M66.54,56.52c0,1.69-.15,3.34-.45,4.94h-10.38v10.95h-21.79l28.6-30.06c2.55,4.07,4.03,8.93,4.03,14.16"
         />
       </symbol>
     </svg>
 
-    <!-- -- side nav -- -->
-    <nav class="side" aria-label="navegação">
-      <a class="brand" href="#inicio" aria-label="zeetech, início">
-        <svg><use href="#zee" /></svg>
-        <b><i>/</i>zeetech</b>
-      </a>
-      <a class="lnk" href="#inicio">/início</a>
-      <a class="lnk" href="#marca">/marca</a>
-      <a class="lnk" href="#trabalhos">/trabalhos</a>
-      <a class="lnk" href="#briefing">/briefing</a>
-      <a class="lnk" href="#empresa">/empresa</a>
-      <div class="spacer"></div>
-      <p class="hint">aperte <kbd>/</kbd><br />pra abrir o terminal</p>
-    </nav>
+    <!-- =====================================================================
+         HEADER TOPO FIXO
+         ===================================================================== -->
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#inicio" aria-label="zeetech, voltar ao início">
+          <svg aria-hidden="true"><use href="#zee" /></svg>
+          <span class="wordmark"><i>/</i>zeetech</span>
+        </a>
 
-    <!-- -- bottom bar (mobile) -- -->
-    <nav class="bottom" aria-label="navegação">
-      <a href="#inicio">início</a>
-      <a href="#marca">marca</a>
-      <a href="#trabalhos">trabalhos</a>
-      <a href="#briefing">briefing</a>
-      <a href="#empresa">empresa</a>
-    </nav>
+        <nav class="nav" aria-label="navegação principal">
+          <a href="#atuacao">/atuação</a>
+          <a href="#metodo">/método</a>
+          <a href="#trabalhos">/trabalhos</a>
+          <a href="#zee-tech">/zee.tech</a>
+          <a href="#palestras">/palestras</a>
+        </nav>
 
-    <main class="shell">
-      <!-- -- HERO -- -->
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="cmd-trigger"
+            id="cmd-btn"
+            aria-label="Abrir terminal de comandos (atalho barra)"
+            title="Abrir comandos (/)"
+          >
+            <kbd>/</kbd>
+          </button>
+          <a class="btn btn-sm btn-primary" href="#contato">falar com a gente</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <!-- ===================================================================
+           1. HERO
+           =================================================================== -->
       <section id="inicio" class="hero">
-        <svg class="sym"><use href="#zee" /></svg>
-        <h1><span class="sl">/</span>zeetech</h1>
-        <p class="tag">tech ed, dev &amp; expertise</p>
-        <p class="pitch">
-          Por trás da Zeetech tem uma engenheira que curte três coisas:
-          <b>ensinar tecnologia</b>,
-          <b>construir software que aguenta o tranco</b> e manter
-          <b>código aberto</b>. Sem enrolação, sem mágica, e com espaço pra quem
-          o mercado costuma ignorar.
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="#briefing">Começar um projeto →</a>
-          <a class="btn" href="#trabalhos">Ver o que fazemos</a>
+        <div class="brand-bars" aria-hidden="true">
+          <span class="bar-purple"></span>
+          <span class="bar-yellow"></span>
+          <span class="bar-light"></span>
         </div>
-      </section>
 
-      <!-- -- MARCA -- -->
-      <section id="marca">
-        <div class="vlabel">/a_marca</div>
-        <p class="eyebrow">/marca</p>
-        <h2 class="head">Visão, voz <span class="sl">&amp;</span> proposta</h2>
-        <p class="lead">
-          Construo software há tempo o bastante pra saber que o difícil quase
-          nunca é o código. É explicar bem, entregar algo que não quebra no mês
-          seguinte e lembrar que tem muita gente capaz que o mercado nunca
-          chamou pra mesa.
-        </p>
-
-        <div class="grid2">
-          <div class="panel">
-            <h3><span class="sl">/</span>visão</h3>
-            <p>
-              Formar gente boa de verdade, entregar solução que foge do padrão
-              engessado e tratar tecnologia como porta de entrada, não como
-              muro. O que eu faço respinga em quatro lugares:
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">tech ed, dev &amp; expertise</p>
+            <h1>
+              software que aguenta <span class="sl">produção</span>.
+              engenharia sem caixa-preta.
+            </h1>
+            <p class="hero-lead">
+              A Zeetech é uma consultoria de engenharia de software, educação em
+              tecnologia e palestras técnicas. Entramos no problema com você,
+              entregamos sistemas sólidos e deixamos o código claro pra quem fica.
             </p>
-            <div class="spheres">
-              <span class="sphere">você</span>
-              <span class="sphere">pessoas</span>
-              <span class="sphere">mercado</span>
-              <span class="sphere">mundo</span>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#contato">
+                conta seu projeto
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >arrow_forward</span
+                >
+              </a>
+              <a class="btn btn-ghost" href="#metodo">
+                como trabalhamos
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >south</span
+                >
+              </a>
+            </div>
+            <p class="hero-flow">
+              <code>problema → arquitetura → código em produção → autonomia</code>
+            </p>
+          </div>
+
+          <!-- Motivo oficial /molduras_de_janelas com terminal vivo da Zeetech -->
+          <div class="hero-stage" aria-hidden="true">
+            <div class="win-frame win-back" data-parallax="0.16">
+              <div class="win-bar">
+                <span class="win-title">/molduras_de_janelas</span>
+                <span class="win-ctrl">
+                  <span class="material-symbols-outlined">folder_open</span>
+                </span>
+              </div>
+              <div class="win-glyph">//</div>
+            </div>
+
+            <div class="win-frame win-mid" data-parallax="0.08">
+              <div class="win-bar">
+                <span class="win-title">/zeetech/stack</span>
+                <span class="win-ctrl">
+                  <span class="material-symbols-outlined">menu_book</span>
+                </span>
+              </div>
+              <div class="win-tags">
+                <span>elixir</span>
+                <span>clojure</span>
+                <span>rag &amp; ia</span>
+                <span>sistemas distribuídos</span>
+              </div>
+            </div>
+
+            <div class="win-frame win-front" data-parallax="-0.06">
+              <div class="win-bar">
+                <span class="win-title">iex(zeetech)&gt;</span>
+                <span class="win-ctrl win-ctrl-yellow">
+                  <span class="material-symbols-outlined">close</span>
+                </span>
+              </div>
+              <div class="win-body" id="hero-repl">
+                <div class="repl-line">
+                  <span class="repl-prompt">iex&gt;</span>
+                  <span class="repl-code">Zeetech.diagnostico(:seu_produto)</span>
+                </div>
+                <div class="repl-out">
+                  {:ok, %{escopo: :claro, riscos: :na_mesa, autonomia: true}}
+                </div>
+                <div class="repl-line">
+                  <span class="repl-prompt">iex&gt;</span>
+                  <span class="repl-code">Zeetech.frentes()</span>
+                </div>
+                <div class="repl-out">
+                  [:consultoria, :"zee.tech", :palestras, :open_source]
+                </div>
+                <div class="repl-line">
+                  <span class="repl-prompt">iex&gt;</span>
+                  <span class="repl-code">Zeetech.contato()</span>
+                </div>
+                <div class="repl-out repl-accent">
+                  "ola@zeetech.io"
+                </div>
+              </div>
             </div>
           </div>
-          <div class="panel">
-            <h3><span class="sl">/</span>proposta</h3>
-            <p>
-              Aula, mentoria e conteúdo de programação. Palestra e presença na
-              comunidade. E desenvolvimento de software sério pra empresa, com
-              uma base de código aberto embaixo de tudo.
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           2. MANIFESTO / ONDE NORMALMENTE TRAVA (scroll reveal estilo Apple)
+           =================================================================== -->
+      <section class="section section-alt" aria-labelledby="tese-title">
+        <div class="wrap split-aside">
+          <div>
+            <p class="eyebrow">/onde_o_mercado_trava</p>
+          </div>
+          <div>
+            <h2 id="tese-title" class="manifesto" data-scroll-words>
+              O difícil quase nunca é escrever código. É entender o problema de
+              verdade, entregar software que não quebra no mês seguinte e abrir
+              espaço pra mais gente construir tecnologia com autonomia.
+            </h2>
+            <p class="lead reveal">
+              Proposta apressada esconde premissa; curso engessado só repete
+              sintaxe. A Zeetech existe pra fazer o oposto: engenharia pé no chão
+              pra empresas e educação técnica que respeita quem está aprendendo.
             </p>
           </div>
         </div>
+      </section>
 
-        <div class="panel" style="margin-top: 1.2rem">
-          <h3><span class="sl">/</span>como eu falo</h3>
-          <p>
-            Técnica sem te tratar como burro, próxima sem cair no papo
-            corporativo. Quando explico alguma coisa, explico de verdade, com
-            profundidade e sem atalho preguiçoso. As palavras que tento honrar:
-          </p>
-          <div class="voice">
-            <span class="chip">premium</span>
-            <span class="chip">humana</span>
-            <span class="chip">acessível</span>
-            <span class="chip">expertise</span>
-            <span class="chip">descolada</span>
-            <span class="chip">não-binária</span>
-            <span class="chip">clean</span>
-            <span class="chip">elegante</span>
-            <span class="chip">relax</span>
-            <span class="chip">excêntrica</span>
-            <span class="chip">jovem</span>
+      <!-- ===================================================================
+           3. O QUE FAZEMOS (3 FRENTES)
+           =================================================================== -->
+      <section id="atuacao" class="section" aria-labelledby="atuacao-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">/atuação</p>
+            <h2 id="atuacao-title" class="head">
+              três frentes, <span class="sl">uma</span> mesma régua técnica
+            </h2>
+          </div>
+
+          <div class="cols-3">
+            <!-- Frente 1: Consultoria (foco principal) -->
+            <article class="pillar pillar-featured reveal">
+              <div class="pillar-top">
+                <span class="material-symbols-outlined icon" aria-hidden="true"
+                  >terminal</span
+                >
+                <span class="badge">foco principal</span>
+              </div>
+              <h3><span class="sl">/</span>consultoria &amp; engenharia</h3>
+              <p>
+                Desenvolvimento sob medida, arquitetura de backend, sistemas
+                distribuídos, SDKs e pipelines de IA/RAG pensados pra produção.
+                Falamos a língua do negócio e a do código.
+              </p>
+              <a class="pillar-link" href="#trabalhos">
+                ver projetos em produção →
+              </a>
+            </article>
+
+            <!-- Frente 2: Educação -->
+            <article class="pillar reveal">
+              <div class="pillar-top">
+                <span class="material-symbols-outlined icon" aria-hidden="true"
+                  >school</span
+                >
+                <span class="badge">em desenvolvimento</span>
+              </div>
+              <h3><span class="sl">/</span>educação &amp; mentoria</h3>
+              <p>
+                Através do <strong>zee.tech</strong>, estamos construindo uma
+                plataforma de ensino de programação descomplicado — do primeiro
+                código a sistemas distribuídos em escala, com mentoria real.
+              </p>
+              <a class="pillar-link" href="#zee-tech">
+                conhecer o zee.tech →
+              </a>
+            </article>
+
+            <!-- Frente 3: Palestras -->
+            <article class="pillar reveal">
+              <div class="pillar-top">
+                <span class="material-symbols-outlined icon" aria-hidden="true"
+                  >campaign</span
+                >
+                <span class="badge">eventos &amp; times</span>
+              </div>
+              <h3><span class="sl">/</span>palestras &amp; workshops</h3>
+              <p>
+                Talks técnicas e minicursos práticos pra conferências,
+                universidades e empresas: arquitetura de IA, sistemas
+                distribuídos, protocolos abertos e diversidade em tech.
+              </p>
+              <a class="pillar-link" href="#palestras">
+                ver talks recentes →
+              </a>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- -- TRABALHOS -- -->
-      <section id="trabalhos">
-        <div class="vlabel">/o_que_fazemos</div>
-        <p class="eyebrow">/trabalhos</p>
-        <h2 class="head">O que sai <span class="sl">das</span> minhas mãos</h2>
-        <p class="lead">
-          Quase tudo que faço é público. Código aberto que segura a stack,
-          consultoria de verdade e projetos que são a minha cara. Clica e vê.
-        </p>
-
-        <div class="group">
-          <span class="glabel">// código aberto</span>
-          <div class="cards">
-            <a
-              class="card"
-              href="https://github.com/zoedsoupe/proto_rune"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="ct">
-                <h4>proto_rune</h4>
-                <span class="arrow">↗</span>
-              </div>
-              <p>
-                SDK de Elixir pro AT Protocol e Bluesky. Transporte, schema e
-                structs em camadas separadas, e uma sessão que se renova sozinha
-                antes de expirar.
-              </p>
-              <span class="meta">elixir/sdk</span>
-            </a>
-            <a
-              class="card"
-              href="https://github.com/zoedsoupe/anubis-mcp"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="ct">
-                <h4>anubis-mcp</h4>
-                <span class="arrow">↗</span>
-              </div>
-              <p>
-                Model Context Protocol em Elixir. Cada cliente vira uma sessão
-                isolada: o tipo de coisa que o OTP faz de olhos fechados.
-              </p>
-              <span class="meta">elixir/mcp</span>
-            </a>
-            <a
-              class="card"
-              href="https://github.com/zoedsoupe/peri"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="ct">
-                <h4>peri</h4>
-                <span class="arrow">↗</span>
-              </div>
-              <p>
-                Schema como dado, validado por pattern matching. A única lib de
-                validação que eu deixo entrar em casa.
-              </p>
-              <span class="meta">elixir/lib</span>
-            </a>
-            <a
-              class="card"
-              href="https://github.com/zoedsoupe/nexus"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="ct">
-                <h4>nexus</h4>
-                <span class="arrow">↗</span>
-              </div>
-              <p>
-                Framework de CLI em Elixir. Comandos, flags e subcomandos
-                declarados como dado: monta a ferramenta e pronto.
-              </p>
-              <span class="meta">elixir/cli</span>
-            </a>
-            <a
-              class="card"
-              href="https://github.com/zoedsoupe/exlings"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="ct">
-                <h4>exlings</h4>
-                <span class="arrow">↗</span>
-              </div>
-              <p>
-                Aprenda Elixir consertando código quebrado, um exercício por
-                vez. No espírito do rustlings, mas na BEAM.
-              </p>
-              <span class="meta">elixir/edu</span>
-            </a>
-            <a
-              class="card"
-              href="https://hex.pm/packages?search=supabase&sort=recent_downloads"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="ct">
-                <h4>supabase-ex</h4>
-                <span class="arrow">↗</span>
-              </div>
-              <p>
-                O ecossistema Supabase inteiro em Elixir: auth, functions,
-                postgrest, realtime e storage, cada um no seu pacote.
-              </p>
-              <span class="meta">elixir/ecossistema</span>
-            </a>
+      <!-- ===================================================================
+           4. COMO TRABALHAMOS (MÉTODO)
+           =================================================================== -->
+      <section id="metodo" class="section section-alt" aria-labelledby="metodo-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">/como_trabalhamos</p>
+            <h2 id="metodo-title" class="head">
+              clareza antes do código, <span class="sl">autonomia</span> depois
+            </h2>
           </div>
-        </div>
 
-        <div class="group">
-          <span class="glabel">// consultoria em desenvolvimento</span>
-          <div class="cards">
-            <a
-              class="card"
-              href="https://new-gen.ai"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="ct">
-                <h4>New Gen</h4>
-                <span class="arrow">↗</span>
-              </div>
+          <div class="cols-3 method-grid">
+            <div class="method-item reveal">
+              <span class="method-num">// 01</span>
+              <h3>entender antes de estimar</h3>
               <p>
-                Plataforma de RAG, base de conhecimento e eval em Elixir. Núcleo
-                de retrieval puro; LLM e vector store só na borda.
+                Entramos no domínio, nas regras e no que não pode falhar. A gente
+                separa o que já é escopo claro do que ainda precisa de validação
+                antes de sair codando.
               </p>
-              <span class="meta">elixir/rag/contrato</span>
-            </a>
-            <a
-              class="card"
-              href="https://supabase.com"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="ct">
-                <h4>Supabase</h4>
-                <span class="arrow">↗</span>
-              </div>
+            </div>
+
+            <div class="method-item reveal">
+              <span class="method-num">// 02</span>
+              <h3>fazer bem feito, sem criar dependência</h3>
               <p>
-                Consultoria e código no ecossistema Elixir do Supabase, dos SDKs
-                à integração no seu backend.
+                Arquitetura limpa, testes reais e documentação que presta. O
+                código, os dados e a operação ficam sob seu controle — seu time
+                consegue evoluir tudo depois da entrega.
               </p>
-              <span class="meta">elixir/backend</span>
-            </a>
+            </div>
+
+            <div class="method-item reveal">
+              <span class="method-num">// 03</span>
+              <h3>conhecimento compartilhado e porta aberta</h3>
+              <p>
+                Explicamos cada decisão técnica com didática, sem esconder nada
+                atrás de jargão. Diversidade e inclusão não são rodapé — fazem
+                parte de como a gente constrói.
+              </p>
+            </div>
           </div>
-        </div>
-
-        <div class="group">
-          <span class="glabel">// projetos autorais</span>
-          <div class="cards">
-            <a
-              class="card"
-              href="https://github.com/taina-labs"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="ct">
-                <h4>Tainá</h4>
-                <span class="arrow">↗</span>
-              </div>
-              <p>
-                Nuvem privada self-hosted pra comunidades donas dos próprios
-                dados. Monólito modular, LiveView, Postgres com RLS. Meu xodó.
-              </p>
-              <span class="meta">elixir/flagship</span>
-            </a>
-            <a
-              class="card"
-              href="https://hex.pm/packages/anu_ex"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="ct">
-                <h4>anu</h4>
-                <span class="arrow">↗</span>
-              </div>
-              <p>
-                Gateway pra WhatsApp Business API. SDK aberto (anu-ex) na
-                frente, serviço fechado (anu-cloud) atrás.
-              </p>
-              <span class="meta">elixir/micro-saas</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="links">
-          <a href="https://github.com/zoedsoupe" target="_blank" rel="noopener"
-            >GitHub ↗</a
-          >
-          <a
-            href="https://www.linkedin.com/in/zoedsoupe"
-            target="_blank"
-            rel="noopener"
-            >LinkedIn ↗</a
-          >
-          <a
-            href="https://hex.pm/users/zoedsoupe"
-            target="_blank"
-            rel="noopener"
-            >Hex.pm ↗</a
-          >
         </div>
       </section>
 
-      <!-- -- BRIEFING -- -->
-      <section id="briefing">
-        <div class="vlabel">/fala_com_a_gente</div>
-        <p class="eyebrow">/briefing</p>
-        <h2 class="head">Conta <span class="sl">o</span> projeto</h2>
-        <p class="lead">
-          Tem um produto pra tirar do papel ou uma ideia que precisa de mão
-          técnica de verdade? Me conta o que tá rolando aí. Eu leio tudo e
-          respondo.
-        </p>
+      <!-- ===================================================================
+           5. FAIXA DE PROVA / CREDENCIAIS
+           Para editar: altere data-count (número animado) ou o texto direto.
+           =================================================================== -->
+      <section class="stats-band" aria-label="Números e credenciais da Zeetech">
+        <div class="wrap stats-grid">
+          <div class="stat reveal">
+            <div class="stat-val">
+              <span data-count="6">6</span><span class="sl">+</span>
+            </div>
+            <p class="stat-label">
+              anos de engenharia em produção — de fintechs de alta escala a
+              produtos globais
+            </p>
+          </div>
 
-        <form id="briefing-form">
-          <div class="row">
+          <div class="stat reveal">
+            <div class="stat-val">
+              <span class="sl">/</span><span data-count="2023">2023</span>
+            </div>
+            <p class="stat-label">
+              ano em que a Zeetech foi formalizada como consultoria de tecnologia
+              e educação
+            </p>
+          </div>
+
+          <div class="stat reveal">
+            <div class="stat-val">elixir <span class="sl">&amp;</span> clj</div>
+            <p class="stat-label">
+              especialidade em BEAM/OTP, sistemas distribuídos, SDKs e
+              arquitetura de IA robusta
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           6. TRABALHOS DA ZEETECH (CONSULTORIA + OPEN SOURCE)
+           Para adicionar um novo case ou repo, duplique um bloco <article>.
+           =================================================================== -->
+      <section id="trabalhos" class="section" aria-labelledby="trabalhos-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">/trabalhos</p>
+            <h2 id="trabalhos-title" class="head">
+              o que a <span class="sl">zeetech</span> coloca no ar
+            </h2>
+            <p class="lead">
+              Consultoria direto no coração do produto e software aberto mantido
+              pela organização.
+            </p>
+          </div>
+
+          <!-- GRUPO: CONSULTORIA -->
+          <div class="work-group">
+            <p class="group-label">// consultoria em produção</p>
+            <div class="cols-3">
+              <!-- Case: Dashbit -->
+              <article class="work-card reveal">
+                <div class="work-top">
+                  <h3>dashbit · tidewave.ai</h3>
+                  <a
+                    class="work-ext"
+                    href="https://tidewave.ai"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Abrir tidewave.ai em nova aba"
+                    >↗</a
+                  >
+                </div>
+                <p>
+                  Engenharia de software junto ao time da Dashbit para levar o
+                  <strong>tidewave.ai</strong> do desenvolvimento pra produção,
+                  conectando agentes de código diretamente ao runtime da
+                  aplicação.
+                </p>
+                <div class="work-meta">
+                  <span>elixir</span>
+                  <span>devtools / ia</span>
+                  <span>produto</span>
+                </div>
+              </article>
+
+              <!-- Case: Supabase -->
+              <article class="work-card reveal">
+                <div class="work-top">
+                  <h3>supabase</h3>
+                  <a
+                    class="work-ext"
+                    href="https://supabase.com"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Abrir supabase.com em nova aba"
+                    >↗</a
+                  >
+                </div>
+                <p>
+                  Manutenção e evolução dos SDKs da plataforma em
+                  <strong>Elixir e Clojure</strong>, garantindo ergonomia,
+                  estabilidade e integração limpa pros backends da comunidade.
+                </p>
+                <div class="work-meta">
+                  <span>elixir</span>
+                  <span>clojure</span>
+                  <span>sdks</span>
+                </div>
+              </article>
+
+              <!-- Case: New Generation -->
+              <article class="work-card reveal">
+                <div class="work-top">
+                  <h3>new generation</h3>
+                  <a
+                    class="work-ext"
+                    href="https://new-gen.ai"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Abrir new-gen.ai em nova aba"
+                    >↗</a
+                  >
+                </div>
+                <p>
+                  Arquitetura e desenvolvimento de sistema de geração automática
+                  de bases de conhecimento e RAG sob demanda — ciclo com
+                  aprovação humana, rastreabilidade de fonte e validação
+                  determinística.
+                </p>
+                <div class="work-meta">
+                  <span>elixir</span>
+                  <span>rag &amp; eval</span>
+                  <span>projeto privado</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- GRUPO: OPEN SOURCE DA ZEETECH -->
+          <div class="work-group">
+            <div class="group-bar">
+              <p class="group-label">// open source · github.com/zeeetech</p>
+              <a
+                class="inline-link"
+                href="https://github.com/zeeetech"
+                target="_blank"
+                rel="noopener"
+                >ver organização no github ↗</a
+              >
+            </div>
+
+            <div class="cols-2">
+              <!-- Repo: pesque -->
+              <a
+                class="repo-card reveal"
+                href="https://github.com/zeeetech/pesque"
+                target="_blank"
+                rel="noopener"
+              >
+                <div class="work-top">
+                  <h3><span class="sl">/</span>pesque</h3>
+                  <span class="work-ext" aria-hidden="true">↗</span>
+                </div>
+                <p>
+                  Implementação minimalista e self-hostable de um PDS (Personal
+                  Data Server) pro AT Protocol em Elixir, rodando sobre SQLite
+                  com núcleo puro de protocolo e OTP na borda.
+                </p>
+                <div class="work-meta">
+                  <span>elixir</span>
+                  <span>atproto / pds</span>
+                  <span>self-hosted</span>
+                </div>
+              </a>
+
+              <!-- Repo: anu-ex -->
+              <a
+                class="repo-card reveal"
+                href="https://github.com/zeeetech/anu-ex"
+                target="_blank"
+                rel="noopener"
+              >
+                <div class="work-top">
+                  <h3><span class="sl">/</span>anu-ex</h3>
+                  <span class="work-ext" aria-hidden="true">↗</span>
+                </div>
+                <p>
+                  Biblioteca open source em Elixir pra WhatsApp Business API com
+                  ergonomia voltada pra devs — mensagens, componentes e fluxos
+                  declarados de forma simples e tipada.
+                </p>
+                <div class="work-meta">
+                  <span>elixir</span>
+                  <span>whatsapp api</span>
+                  <span>open source</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           7. CAPÍTULO ZEE.TECH (BLOCO DE RESPIRO EM ROXO PIXEL #9655FF)
+           =================================================================== -->
+      <section
+        id="zee-tech"
+        class="section section-purple"
+        aria-labelledby="zeetech-edu-title"
+      >
+        <div class="wrap edu-grid">
+          <div class="edu-copy reveal">
+            <p class="eyebrow eyebrow-on-purple">/educação · em construção</p>
+            <h2 id="zeetech-edu-title" class="head head-on-purple">
+              zee.tech — programação sem enrolação, do básico à produção.
+            </h2>
+            <p class="edu-lead">
+              Estamos construindo a plataforma de cursos da Zeetech pra quem quer
+              aprender de verdade: sem aula corrida que pula o porquê, e com
+              <strong>mentoria real com a Zoey</strong> ao longo do caminho.
+            </p>
+            <div class="cta-row">
+              <a
+                class="btn btn-dark"
+                href="#contato"
+                data-select-topic="zee.tech / Mentoria"
+              >
+                quero saber quando abrir
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >arrow_forward</span
+                >
+              </a>
+            </div>
+          </div>
+
+          <div class="edu-card reveal">
+            <div class="win-bar win-bar-on-purple">
+              <span class="win-title">/zee.tech/trilha</span>
+              <span class="win-ctrl win-ctrl-on-purple">
+                <span class="material-symbols-outlined">school</span>
+              </span>
+            </div>
+            <ul class="edu-list">
+              <li>
+                <span class="edu-step">01</span>
+                <div>
+                  <strong>fundamentos sem atalho</strong>
+                  <p>
+                    Lógica, base sólida e leitura de código pra quem está
+                    começando ou migrando pra tech.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="edu-step">02</span>
+                <div>
+                  <strong>engenharia de verdade</strong>
+                  <p>
+                    Arquitetura limpa, testes, modelagem de domínio e decisões
+                    que aparecem no dia a dia.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="edu-step">03</span>
+                <div>
+                  <strong>sistemas distribuídos em alta escala</strong>
+                  <p>
+                    Do código local até resiliência, concorrência e operação em
+                    produção.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           8. PALESTRAS & EVENTOS
+           Para adicionar uma nova palestra, duplique um bloco <article>.
+           =================================================================== -->
+      <section id="palestras" class="section" aria-labelledby="palestras-title">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">/palestras_e_eventos</p>
+            <h2 id="palestras-title" class="head">
+              nos palcos, <span class="sl">compartilhando</span> o que roda em
+              produção
+            </h2>
+            <p class="lead">
+              Levamos engenharia prática, sistemas distribuídos, arquitetura de
+              IA e diversidade em tech pra conferências, universidades e eventos
+              de empresa — sempre com a Zoey Pessanha representando a Zeetech.
+            </p>
+          </div>
+
+          <div class="talks-list">
+            <!-- Talk 1 -->
+            <article class="talk-row reveal">
+              <div class="talk-meta">
+                <span class="talk-event">Elixir Meetup SP #28</span>
+                <span class="talk-place">IME · USP · 2026</span>
+              </div>
+              <div class="talk-body">
+                <h3>Pesque: um PDS em Elixir que caiu na rede ATproto</h3>
+                <p>
+                  Repositórios assinados, árvore de Merkle, firehose e um PDS
+                  rodando em Elixir com SQLite — separando núcleo puro de
+                  protocolo e OTP na borda.
+                </p>
+              </div>
+              <div class="talk-links">
+                <a
+                  href="https://youtu.be/GhmU-deRUeo"
+                  target="_blank"
+                  rel="noopener"
+                  >vídeo ↗</a
+                >
+                <a
+                  href="https://github.com/zoedsoupe/meetup-sp-2026-pesque/blob/main/slides.md"
+                  target="_blank"
+                  rel="noopener"
+                  >slides ↗</a
+                >
+              </div>
+            </article>
+
+            <!-- Talk 2 -->
+            <article class="talk-row reveal">
+              <div class="talk-meta">
+                <span class="talk-event">SCTI · Palestra</span>
+                <span class="talk-place">UENF · 2026</span>
+              </div>
+              <div class="talk-body">
+                <h3>RAG não é só um prompt: arquitetura de software pra IA robusta</h3>
+                <p>
+                  Decisões reais de duas RAGs em produção (Infinite Pay e
+                  new-gen.ai): functional core, rastreabilidade de fontes e
+                  validação determinística.
+                </p>
+              </div>
+              <div class="talk-links">
+                <a
+                  href="https://github.com/zoedsoupe/scti-2026-palestra/blob/main/slides-export.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  >slides ↗</a
+                >
+                <a
+                  href="https://github.com/zoedsoupe/scti-2026-palestra"
+                  target="_blank"
+                  rel="noopener"
+                  >repo ↗</a
+                >
+              </div>
+            </article>
+
+            <!-- Talk 3 -->
+            <article class="talk-row reveal">
+              <div class="talk-meta">
+                <span class="talk-event">SCTI · Minicurso</span>
+                <span class="talk-place">UENF · 2026</span>
+              </div>
+              <div class="talk-body">
+                <h3>Slimes: sistemas distribuídos de forma divertida</h3>
+                <p>
+                  Arena de colônias onde participantes constroem clientes
+                  distribuídos pra praticar RPC, idempotência, retry e desenho
+                  de API na prática.
+                </p>
+              </div>
+              <div class="talk-links">
+                <a
+                  href="https://github.com/zoedsoupe/scti-2026-slimes/blob/main/slides/slides-export.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  >slides ↗</a
+                >
+                <a
+                  href="https://github.com/zoedsoupe/scti-2026-slimes"
+                  target="_blank"
+                  rel="noopener"
+                  >repo ↗</a
+                >
+              </div>
+            </article>
+          </div>
+
+          <div class="talks-footer reveal">
+            <a
+              class="btn btn-primary"
+              href="#contato"
+              data-select-topic="Palestra / Evento"
+            >
+              chamar a zeetech pro seu evento
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >arrow_forward</span
+              >
+            </a>
+            <a
+              class="inline-link"
+              href="https://zoedsoupe.zeetech.io/talks"
+              target="_blank"
+              rel="noopener"
+            >
+              arquivo completo de talks da Zoey ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           9. PRIMEIRO PASSO + CONTATO (SEM BACKEND / MAILTO)
+           =================================================================== -->
+      <section
+        id="contato"
+        class="section section-alt"
+        aria-labelledby="contato-title"
+      >
+        <div class="wrap contact-grid">
+          <div class="contact-copy reveal">
+            <p class="eyebrow">/primeiro_passo</p>
+            <h2 id="contato-title" class="head">
+              você não precisa chegar com um <span class="sl">briefing</span>
+              pronto.
+            </h2>
+            <p class="lead">
+              Conta o que está tentando construir, onde o projeto travou ou qual
+              evento quer organizar. A primeira resposta já é técnica e direta.
+            </p>
+
+            <div class="direct-channel">
+              <span class="group-label">// canal direto</span>
+              <a class="direct-mail" href="mailto:ola@zeetech.io"
+                >ola@zeetech.io</a
+              >
+              <p class="direct-note">
+                Sem formulário intermediário, sem lista de spam e sem venda
+                engessada. Quem lê e responde é quem coloca a mão no código.
+              </p>
+            </div>
+          </div>
+
+          <form id="briefing-form" class="contact-form reveal">
+            <fieldset class="topic-picker">
+              <legend><span class="sl">/</span>sobre o que vamos falar?</legend>
+              <div class="topic-options">
+                <label class="topic-pill">
+                  <input
+                    type="radio"
+                    name="assunto"
+                    value="Consultoria / Projeto"
+                    checked
+                  />
+                  <span>consultoria / projeto</span>
+                </label>
+                <label class="topic-pill">
+                  <input
+                    type="radio"
+                    name="assunto"
+                    value="zee.tech / Mentoria"
+                  />
+                  <span>zee.tech / mentoria</span>
+                </label>
+                <label class="topic-pill">
+                  <input
+                    type="radio"
+                    name="assunto"
+                    value="Palestra / Evento"
+                  />
+                  <span>palestra / evento</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="nome"><span class="sl">/</span>nome</label>
+                <input
+                  id="nome"
+                  name="nome"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Como te chamamos?"
+                />
+              </div>
+              <div class="field">
+                <label for="email"><span class="sl">/</span>email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="pra respondermos"
+                />
+              </div>
+            </div>
+
             <div class="field">
-              <label for="nome"><span class="sl">/</span>nome</label>
+              <label for="pronomes"
+                ><span class="sl">/</span>pronomes
+                <span class="opt">// opcional</span></label
+              >
               <input
-                id="nome"
-                name="nome"
+                id="pronomes"
+                name="pronomes"
                 type="text"
-                required
-                autocomplete="name"
-                placeholder="Como te chamo?"
+                autocomplete="off"
+                placeholder="ela/dela, ele/dele, elu/delu… como você prefere ser tratada"
               />
             </div>
+
             <div class="field">
-              <label for="email"><span class="sl">/</span>email</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
+              <label for="projeto"><span class="sl">/</span>contexto</label>
+              <textarea
+                id="projeto"
+                name="projeto"
                 required
-                autocomplete="email"
-                placeholder="pra eu te responder"
-              />
+                placeholder="O que você quer construir, qual o cenário atual e o prazo que tem em mente? Escreve à vontade."
+              ></textarea>
             </div>
-          </div>
-          <div class="field">
-            <label for="pronomes"
-              ><span class="sl">/</span>pronomes
-              <span class="opt">// opcional</span></label
-            >
-            <input
-              id="pronomes"
-              name="pronomes"
-              type="text"
-              autocomplete="off"
-              placeholder="ela/dela, elu/delu, they/them… como você quer ser tratada"
-            />
-            <span class="fieldnote"
-              >// pra eu te tratar do jeito certo. sem pressão.</span
-            >
-          </div>
-          <div class="field">
-            <label for="projeto"
-              ><span class="sl">/</span>descrição do projeto</label
-            >
-            <textarea
-              id="projeto"
-              name="projeto"
-              required
-              placeholder="O que você quer construir? Prazo, contexto, o que já existe. Escreve à vontade que eu entendo o resto."
-            ></textarea>
-          </div>
-          <button class="btn primary" type="submit">Enviar briefing →</button>
-          <p class="formnote">
-            // abre seu email com tudo preenchido. Sem backend, sem rastreio,
-            prometo.
-          </p>
-        </form>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">
+                abrir email preenchido
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >send</span
+                >
+              </button>
+              <p class="form-note">
+                // sem backend, sem rastreio. abre direto no seu app de email.
+              </p>
+            </div>
+          </form>
+        </div>
       </section>
     </main>
 
-    <!-- -- EMPRESA/ FOOTER -- -->
-    <footer id="empresa">
-      <div class="frow">
+    <!-- ===================================================================
+         FOOTER / DADOS DA EMPRESA
+         =================================================================== -->
+    <footer id="empresa" class="footer">
+      <div class="wrap footer-grid">
         <div class="legal">
           <div class="sig">
-            <svg><use href="#zee" /></svg><span><i>/</i>zeetech</span>
+            <svg aria-hidden="true"><use href="#zee" /></svg>
+            <span><i>/</i>zeetech</span>
           </div>
-          <br />
-          <span class="k">razão social:</span> ZOEY DE SOUZA PESSANHA
-          CONSULTORIA EM TECNOLOGIA DA INFORMAÇÃO LTDA<br />
-          <span class="k">nome fantasia:</span> zeetech<br />
-          <span class="k">cnpj:</span> 51.907.268/0001-42<br />
-          <span class="k">contato:</span>
-          <a href="mailto:zoey.spessanha@zeetech.io"
-            >zoey.spessanha@zeetech.io</a
-          ><br />
-          <span class="k">web:</span>
-          <a href="https://zeetech.io">zeetech.io</a>
+          <p class="legal-tag">tech ed, dev &amp; expertise</p>
+          <dl class="legal-list">
+            <div>
+              <dt>razão social</dt>
+              <dd>
+                ZOEY DE SOUZA PESSANHA CONSULTORIA EM TECNOLOGIA DA INFORMAÇÃO
+                LTDA
+              </dd>
+            </div>
+            <div>
+              <dt>cnpj</dt>
+              <dd>51.907.268/0001-42</dd>
+            </div>
+            <div>
+              <dt>contato</dt>
+              <dd>
+                <a href="mailto:ola@zeetech.io"
+                  >ola@zeetech.io</a
+                >
+              </dd>
+            </div>
+          </dl>
         </div>
-        <div class="legal">
-          <span class="k">canais:</span><br />
-          <a href="https://github.com/zoedsoupe" target="_blank" rel="noopener"
-            >→ github.com/zoedsoupe</a
-          ><br />
+
+        <div class="footer-col">
+          <p class="group-label">// navegação</p>
+          <a href="#atuacao">/atuação</a>
+          <a href="#metodo">/método</a>
+          <a href="#trabalhos">/trabalhos</a>
+          <a href="#zee-tech">/zee.tech</a>
+          <a href="#palestras">/palestras</a>
+          <a href="#contato">/contato</a>
+        </div>
+
+        <div class="footer-col">
+          <p class="group-label">// canais</p>
+          <a href="https://github.com/zeeetech" target="_blank" rel="noopener"
+            >github.com/zeeetech ↗</a
+          >
           <a
             href="https://www.linkedin.com/in/zoedsoupe"
             target="_blank"
             rel="noopener"
-            >→ linkedin/in/zoedsoupe</a
-          ><br />
+            >linkedin/in/zoedsoupe ↗</a
+          >
           <a
-            href="https://hex.pm/users/zoedsoupe"
+            href="https://zoedsoupe.zeetech.io/talks"
             target="_blank"
             rel="noopener"
-            >→ hex.pm/users/zoedsoupe</a
+            >zoedsoupe.zeetech.io/talks ↗</a
           >
         </div>
       </div>
-      <p class="copy">
-        © <span id="year">2026</span> Zeetech / tech ed, dev &amp; expertise /
-        feito com Elixir no coração 💜
-      </p>
+
+      <div class="wrap footer-bottom">
+        <p>
+          © <span id="year">2026</span> Zeetech · tech ed, dev &amp; expertise
+        </p>
+        <p class="footer-hint">aperte <kbd>/</kbd> pra abrir o terminal</p>
+      </div>
     </footer>
 
-    <!-- -- command palette (easter egg) -- -->
+    <!-- ===================================================================
+         COMMAND PALETTE (EASTER EGG: APERTE "/")
+         =================================================================== -->
     <div
       class="palette-bg"
       id="pal"
       role="dialog"
       aria-modal="true"
-      aria-label="terminal"
+      aria-label="terminal de comandos"
     >
       <div class="palette">
         <div class="pin">
           <span>/</span
           ><input
             id="pal-in"
-            placeholder="digita um comando (marca, briefing, whoami)"
+            placeholder="digita um comando (trabalhos, zee.tech, palestras, contato)"
             autocomplete="off"
             spellcheck="false"
           />
